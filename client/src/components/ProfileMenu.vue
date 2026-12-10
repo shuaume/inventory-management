@@ -1,7 +1,9 @@
 <template>
-  <div class="profile-menu">
+  <div class="profile-menu" :class="{ collapsed }">
     <button
       class="profile-button"
+      :title="collapsed ? currentUser.name : undefined"
+      :aria-label="collapsed ? currentUser.name : undefined"
       @click="toggleDropdown"
       @blur="handleBlur"
     >
@@ -81,6 +83,10 @@ import { useI18n } from '../composables/useI18n'
 const { currentUser, logout, getInitials } = useAuth()
 const { t } = useI18n()
 
+defineProps({
+  collapsed: { type: Boolean, default: false }
+})
+
 const isDropdownOpen = ref(false)
 const emit = defineEmits(['show-profile-details', 'show-tasks'])
 
@@ -121,86 +127,161 @@ const handleLogout = () => {
 }
 
 .profile-button {
+  width: 100%;
   display: flex;
   align-items: center;
-  gap: 0.625rem;
-  padding: 0.5rem 0.875rem;
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  gap: var(--ds-space-3);
+  height: 40px;
+  padding: 0 var(--ds-space-2);
+  background: transparent;
+  border: none;
+  border-radius: var(--ds-radius-md);
+  color: var(--ds-text-secondary);
   cursor: pointer;
-  transition: all 0.2s ease;
   font-family: inherit;
+  font-size: var(--ds-text-sm);
+  font-weight: 500;
+  text-align: left;
+  transition: background var(--ds-transition);
 }
 
 .profile-button:hover {
-  background: #f8fafc;
-  border-color: #cbd5e1;
+  background: var(--ds-surface-raised);
+}
+
+.profile-button:focus-visible,
+.dropdown-item:focus-visible {
+  outline: 2px solid var(--ds-focus-ring);
+  outline-offset: -2px;
+}
+
+.collapsed .profile-button {
+  justify-content: center;
+  padding: 0;
+}
+
+.avatar,
+.avatar-large {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ds-accent-soft);
+  border-radius: var(--ds-radius-md);
+  color: var(--ds-accent-soft-text);
+  font-weight: 600;
+  flex-shrink: 0;
 }
 
 .avatar {
   width: 32px;
   height: 32px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 600;
-  font-size: 0.75rem;
-  letter-spacing: 0.025em;
+  font-size: var(--ds-text-xs);
+}
+
+.avatar-large {
+  width: 40px;
+  height: 40px;
+  font-size: var(--ds-text-sm);
 }
 
 .profile-name {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: #0f172a;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ds-text);
 }
 
 .chevron {
-  color: #64748b;
-  transition: transform 0.2s ease;
+  color: var(--ds-text-muted);
+  flex-shrink: 0;
+  transform: rotate(180deg);
 }
 
 .chevron-open {
-  transform: rotate(180deg);
+  transform: none;
 }
 
 .dropdown-menu {
   position: absolute;
-  top: calc(100% + 0.5rem);
+  bottom: calc(100% + 8px);
+  left: 0;
   right: 0;
-  min-width: 280px;
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-lg);
   z-index: 1000;
   overflow: hidden;
 }
 
-.dropdown-header {
-  padding: 1rem;
-  display: flex;
-  gap: 0.875rem;
-  align-items: center;
-  background: #f8fafc;
+.collapsed .dropdown-menu {
+  left: calc(100% + 8px);
+  right: auto;
+  bottom: 0;
+  min-width: 240px;
 }
 
-.avatar-large {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
-  color: white;
+
+.collapsed .profile-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.collapsed .chevron {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .collapsed .profile-name {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+  }
+
+  .collapsed .chevron {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+  }
+
+  .collapsed .dropdown-menu {
+    bottom: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    min-width: 0;
+  }
+
+  .collapsed .profile-button {
+    justify-content: flex-start;
+    padding: 0 var(--ds-space-2);
+  }
+}
+
+.dropdown-header {
+  padding: var(--ds-space-4);
   display: flex;
+  gap: var(--ds-space-3);
   align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  font-size: 1rem;
-  letter-spacing: 0.025em;
-  flex-shrink: 0;
+  background: var(--ds-surface-muted);
 }
 
 .user-info {
@@ -210,14 +291,13 @@ const handleLogout = () => {
 
 .user-name {
   font-weight: 600;
-  color: #0f172a;
-  font-size: 0.938rem;
-  margin-bottom: 0.25rem;
+  color: var(--ds-text);
+  font-size: var(--ds-text-sm);
 }
 
 .user-email {
-  font-size: 0.813rem;
-  color: #64748b;
+  font-size: var(--ds-text-xs);
+  color: var(--ds-text-muted);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -225,56 +305,54 @@ const handleLogout = () => {
 
 .dropdown-divider {
   height: 1px;
-  background: #e2e8f0;
-  margin: 0.5rem 0;
+  background: var(--ds-border);
+  margin: var(--ds-space-1) 0;
 }
 
 .dropdown-item {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.75rem 1rem;
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-3) var(--ds-space-4);
   background: none;
   border: none;
   text-align: left;
   cursor: pointer;
-  transition: background 0.15s ease;
+  transition: background var(--ds-transition);
   font-family: inherit;
-  font-size: 0.875rem;
+  font-size: var(--ds-text-sm);
   font-weight: 500;
-  color: #334155;
+  color: var(--ds-text-secondary);
 }
 
 .dropdown-item:hover {
-  background: #f8fafc;
+  background: var(--ds-surface-raised);
+  color: var(--ds-text);
 }
 
 .dropdown-item svg {
-  color: #64748b;
+  color: var(--ds-text-muted);
   flex-shrink: 0;
 }
 
-.dropdown-item.logout {
-  color: #dc2626;
-}
-
+.dropdown-item.logout,
 .dropdown-item.logout svg {
-  color: #dc2626;
+  color: var(--ds-danger);
 }
 
 .dropdown-item.logout:hover {
-  background: #fef2f2;
+  background: var(--ds-danger-soft);
 }
 
 .task-badge {
   margin-left: auto;
-  background: #2563eb;
-  color: white;
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 0.125rem 0.5rem;
-  border-radius: 12px;
+  background: var(--ds-accent-soft);
+  color: var(--ds-accent-soft-text);
+  font-size: var(--ds-text-xs);
+  font-weight: 500;
+  padding: 0 var(--ds-space-2);
+  border-radius: var(--ds-radius-full);
   min-width: 20px;
   text-align: center;
 }

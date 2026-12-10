@@ -181,12 +181,12 @@ export default {
 
       // If change is within ±2%, consider it stable and show blue
       if (changePercent <= 2) {
-        return '#3b82f6' // Blue for stable
+        return 'var(--ds-info)'
       }
 
-      if (change > 0) return '#10b981' // Green for increasing
-      if (change < 0) return '#ef4444' // Red for decreasing
-      return '#3b82f6' // Blue for no change
+      if (change > 0) return 'var(--ds-success)' 
+      if (change < 0) return 'var(--ds-danger)' 
+      return 'var(--ds-info)'
     }
 
     const translatePeriod = (period) => {
@@ -227,41 +227,47 @@ export default {
 .demand-trend-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 2rem;
+  gap: var(--ds-space-4);
+  margin-bottom: var(--ds-space-6);
 }
 
 .trend-card {
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 1.5rem;
-  transition: all 0.2s ease;
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  padding: var(--ds-space-5);
+  box-shadow: var(--ds-shadow-sm);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .trend-card { transition: border-color var(--ds-transition), box-shadow var(--ds-transition); }
+  .trend-item { transition: background var(--ds-transition); }
 }
 
 .trend-card:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-color: var(--ds-border-strong);
+  box-shadow: var(--ds-shadow-md);
 }
 
 .increasing-card {
-  border-left: 4px solid #10b981;
+  border-left: 4px solid var(--ds-success);
 }
 
 .stable-card {
-  border-left: 4px solid #3b82f6;
+  border-left: 4px solid var(--ds-info);
 }
 
 .decreasing-card {
-  border-left: 4px solid #ef4444;
+  border-left: 4px solid var(--ds-danger);
 }
 
 .trend-header {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  margin-bottom: 1rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid #f1f5f9;
+  gap: var(--ds-space-4);
+  margin-bottom: var(--ds-space-4);
+  padding-bottom: var(--ds-space-4);
+  border-bottom: 1px solid var(--ds-border);
 }
 
 .trend-icon {
@@ -270,100 +276,99 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
-  font-size: 1.75rem;
-  font-weight: 700;
+  border-radius: var(--ds-radius-md);
+  font-size: var(--ds-text-xl);
+  font-weight: 600;
   flex-shrink: 0;
 }
 
 .increasing-card .trend-icon {
-  background: #d1fae5;
-  color: #059669;
+  background: var(--ds-success-soft);
+  color: var(--ds-success);
 }
 
 .stable-card .trend-icon {
-  background: #dbeafe;
-  color: #2563eb;
+  background: var(--ds-info-soft);
+  color: var(--ds-info);
 }
 
 .decreasing-card .trend-icon {
-  background: #fee2e2;
-  color: #dc2626;
+  background: var(--ds-danger-soft);
+  color: var(--ds-danger);
 }
 
 .trend-label {
-  font-size: 0.875rem;
+  font-size: var(--ds-text-sm);
   font-weight: 600;
-  color: #64748b;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  color: var(--ds-text-muted);
 }
 
 .trend-count {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #0f172a;
-  margin-top: 0.25rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--ds-text-lg);
+  font-weight: 600;
+  color: var(--ds-text);
+  margin-top: var(--ds-space-1);
 }
 
 .trend-items {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: var(--ds-space-2);
 }
 
 .trend-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.5rem 0.75rem;
-  background: #f8fafc;
-  border-radius: 6px;
-  transition: background 0.2s;
+  padding: var(--ds-space-2) var(--ds-space-3);
+  background: var(--ds-surface-muted);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-sm);
 }
 
 .trend-item:hover {
-  background: #f1f5f9;
+  background: var(--ds-hover);
 }
 
 .item-name {
-  font-size: 0.875rem;
-  color: #0f172a;
+  font-size: var(--ds-text-sm);
+  color: var(--ds-text);
   font-weight: 500;
   flex: 1;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  margin-right: 1rem;
+  margin-right: var(--ds-space-4);
 }
 
 .item-change {
-  font-size: 0.813rem;
-  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--ds-text-sm);
+  font-weight: 600;
   flex-shrink: 0;
 }
 
 .increasing-card .item-change {
-  color: #059669;
+  color: var(--ds-success);
 }
 
 .stable-card .item-change {
-  color: #3b82f6;
+  color: var(--ds-info);
 }
 
 .decreasing-card .item-change {
-  color: #dc2626;
+  color: var(--ds-danger);
 }
 
 .item-change.neutral {
-  color: #64748b;
+  color: var(--ds-text-muted);
 }
 
 .more-items {
-  font-size: 0.813rem;
-  color: #64748b;
-  font-style: italic;
+  font-size: var(--ds-text-xs);
+  color: var(--ds-text-muted);
   text-align: center;
-  padding: 0.5rem;
+  padding: var(--ds-space-2);
 }
 </style>

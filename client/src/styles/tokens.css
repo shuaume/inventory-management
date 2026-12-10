@@ -1,0 +1,145 @@
+/*
+ * Design tokens: modern SaaS (light, neutral slate + blue accent).
+ *
+ *   1. PALETTE  - the ONLY block with raw colors. Swap it to re-theme.
+ *   2. SEMANTIC - roles mapped from the palette. Components use only these.
+ *   3. SCALES   - spacing (4px grid), radius, shadow, type, layout.
+ *
+ * Rule: component CSS never contains a hex/rgb value. Use var(--ds-*).
+ * See .claude/skills/saas-redesign/reference/palettes.md for custom palettes.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* ---------- 1. PALETTE ---------- */
+  --pal-neutral-0:   #ffffff;
+  --pal-neutral-25:  #fafbfc;
+  --pal-neutral-50:  #f8fafc;
+  --pal-neutral-100: #f1f5f9;
+  --pal-neutral-200: #e2e8f0;
+  --pal-neutral-300: #cbd5e1;
+  --pal-neutral-400: #94a3b8;
+  --pal-neutral-500: #64748b;
+  --pal-neutral-700: #334155;
+  --pal-neutral-900: #0f172a;
+
+  --pal-accent-50:   #eff6ff;
+  --pal-accent-100:  #dbeafe;
+  --pal-accent-500:  #3b82f6;
+  --pal-accent-600:  #2563eb;
+  --pal-accent-700:  #1d4ed8;
+
+  --pal-success-50:  #f0fdf4;
+  --pal-success-700: #15803d;
+  --pal-warning-50:  #fffbeb;
+  --pal-warning-700: #b45309;
+  --pal-danger-50:   #fef2f2;
+  --pal-danger-600:  #dc2626;
+  --pal-info-50:     #f0f9ff;
+  --pal-info-700:    #0369a1;
+
+  --pal-chart-teal:   #0d9488;
+  --pal-chart-violet: #7c3aed;
+  --pal-chart-amber:  #f59e0b;
+
+  /* ---------- 2. SEMANTIC ROLES ---------- */
+  --ds-bg:               var(--pal-neutral-50);   /* app canvas */
+  --ds-surface:          var(--pal-neutral-0);    /* cards, tables, modals */
+  --ds-surface-muted:    var(--pal-neutral-25);   /* table headers, inset areas */
+  --ds-surface-raised:   var(--pal-neutral-100);  /* hover fills, nested panels, dropdown items */
+  --ds-sidebar-bg:       var(--pal-neutral-0);
+  --ds-border:           var(--pal-neutral-200);
+  --ds-border-strong:    var(--pal-neutral-300);
+
+  --ds-text:             var(--pal-neutral-900);
+  --ds-text-secondary:   var(--pal-neutral-700);
+  --ds-text-muted:       var(--pal-neutral-500);
+  --ds-text-on-accent:   var(--pal-neutral-0);
+  --ds-heading:          var(--pal-neutral-900);
+
+  --ds-accent:           var(--pal-accent-600);
+  --ds-accent-hover:     var(--pal-accent-700);
+  --ds-accent-soft:      var(--pal-accent-50);
+  --ds-accent-soft-text: var(--pal-accent-700);
+  --ds-data:             var(--pal-accent-600);   /* data emphasis, links, secondary buttons */
+  --ds-data-soft:        var(--pal-accent-50);
+  --ds-focus-ring:       var(--pal-accent-500);
+
+  --ds-success:          var(--pal-success-700);
+  --ds-success-soft:     var(--pal-success-50);
+  --ds-warning:          var(--pal-warning-700);
+  --ds-warning-soft:     var(--pal-warning-50);
+  --ds-danger:           var(--pal-danger-600);
+  --ds-danger-soft:      var(--pal-danger-50);
+  --ds-info:             var(--pal-info-700);
+  --ds-info-soft:        var(--pal-info-50);
+
+  /* Chart series (blue first, red reserved for negative/critical) */
+  --ds-chart-1:          var(--pal-accent-600);
+  --ds-chart-2:          var(--pal-chart-teal);
+  --ds-chart-3:          var(--pal-chart-violet);
+  --ds-chart-4:          var(--pal-chart-amber);
+  --ds-chart-5:          var(--pal-neutral-500);
+  --ds-chart-negative:   var(--pal-danger-600);
+  --ds-chart-track:      var(--pal-neutral-100);
+  --ds-chart-grid:       var(--pal-neutral-200);
+
+  --ds-overlay:          rgba(15, 23, 42, 0.45);
+  --ds-hover:            rgba(15, 23, 42, 0.04);
+
+  /* ---------- 3. SCALES ---------- */
+  /* Spacing: 4px grid. Every margin, padding and gap uses these. */
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-5: 20px;
+  --ds-space-6: 24px;
+  --ds-space-8: 32px;
+  --ds-space-10: 40px;
+
+  --ds-radius-sm: 6px;
+  --ds-radius-md: 8px;
+  --ds-radius-lg: 12px;
+  --ds-radius-full: 9999px;
+  --ds-chamfer: 0px;          /* legacy token from the previous theme; no clipped corners */
+
+  --ds-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --ds-shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --ds-shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14);
+  /* Legacy glow tokens remapped: focus ring and no-ops (kept so old references stay valid) */
+  --ds-glow-cyan:   0 0 0 3px rgba(59, 130, 246, 0.2);
+  --ds-glow-yellow: none;
+  --ds-glow-red:    none;
+  --ds-ring:        0 0 0 3px rgba(59, 130, 246, 0.2);
+
+  --ds-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  /* Numbers use the sans face with tabular-nums; this alias keeps older references valid */
+  --ds-font-mono: var(--ds-font);
+  --ds-text-xs: 0.75rem;     /* 12px captions, badges */
+  --ds-text-sm: 0.875rem;    /* 14px body, tables, nav */
+  --ds-text-base: 1rem;      /* 16px */
+  --ds-text-lg: 1.125rem;    /* 18px card titles */
+  --ds-text-xl: 1.5rem;      /* 24px page titles */
+  --ds-text-2xl: 1.875rem;   /* 30px KPI values */
+  --ds-tracking: 0;          /* no uppercase tracking in this theme */
+
+  /* Layout */
+  --ds-sidebar-width: 256px;
+  --ds-sidebar-width-collapsed: 72px;
+  --ds-header-height: 56px;
+  --ds-content-max: 1440px;
+  --ds-control-height: 36px;
+  --ds-transition: 150ms ease;
+  /* Breakpoints (keep in sync with the @media rules in App.vue):
+     <= 1200px  sidebar defaults to icon-only
+     <= 900px   sidebar becomes an off-canvas drawer */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
