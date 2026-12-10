@@ -179,28 +179,17 @@ export default {
 }
 
 /* Column widths */
-.col-order-number {
-  width: 130px;
-}
+.col-order-number { width: 130px; }
+.col-customer { width: 180px; }
+.col-items { width: 200px; }
+.col-status { width: 130px; }
+.col-date { width: 140px; }
+.col-value { width: 120px; }
 
-.col-customer {
-  width: 180px;
-}
-
-.col-items {
-  width: 200px;
-}
-
-.col-status {
-  width: 130px;
-}
-
-.col-date {
-  width: 140px;
-}
-
+.col-order-number,
+.col-date,
 .col-value {
-  width: 120px;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Items details styling */
@@ -210,7 +199,7 @@ export default {
 
 .items-summary {
   cursor: pointer;
-  color: #3b82f6;
+  color: var(--ds-data);
   font-weight: 500;
   list-style: none;
   user-select: none;
@@ -224,9 +213,14 @@ export default {
 .items-summary::before {
   content: '▶';
   display: inline-block;
-  margin-right: 0.375rem;
-  font-size: 0.75rem;
-  transition: transform 0.2s;
+  margin-right: var(--ds-space-2);
+  font-size: var(--ds-text-xs);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .items-summary::before {
+    transition: transform 0.2s;
+  }
 }
 
 .items-details[open] .items-summary::before {
@@ -234,8 +228,13 @@ export default {
 }
 
 .items-summary:hover {
-  color: #2563eb;
+  color: var(--ds-text);
   text-decoration: underline;
+}
+
+.items-summary:focus-visible {
+  outline: 2px solid var(--ds-focus-ring);
+  outline-offset: 2px;
 }
 
 /* Dropdown container */
@@ -243,12 +242,12 @@ export default {
   position: absolute;
   top: 100%;
   left: 0;
-  margin-top: 0.5rem;
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  padding: 0.75rem;
+  margin-top: var(--ds-space-2);
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  box-shadow: var(--ds-shadow-lg);
+  padding: var(--ds-space-3);
   z-index: 10;
   min-width: 300px;
   max-width: 400px;
@@ -257,9 +256,9 @@ export default {
 .item-entry {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  padding: 0.5rem;
-  border-bottom: 1px solid #f1f5f9;
+  gap: var(--ds-space-1);
+  padding: var(--ds-space-2);
+  border-bottom: 1px solid var(--ds-border);
 }
 
 .item-entry:last-child {
@@ -267,13 +266,14 @@ export default {
 }
 
 .item-name {
-  font-size: 0.875rem;
+  font-size: var(--ds-text-sm);
   font-weight: 500;
-  color: #0f172a;
+  color: var(--ds-text);
 }
 
 .item-meta {
-  font-size: 0.813rem;
-  color: #64748b;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--ds-text-xs);
+  color: var(--ds-text-muted);
 }
 </style>

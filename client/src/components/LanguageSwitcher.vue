@@ -1,7 +1,9 @@
 <template>
-  <div class="language-switcher">
+  <div class="language-switcher" :class="{ collapsed }">
     <button
       class="language-button"
+      :title="collapsed ? localeName : undefined"
+      :aria-label="collapsed ? localeName : undefined"
       @click="toggleDropdown"
       @blur="handleBlur"
     >
@@ -58,6 +60,10 @@
 import { ref } from 'vue'
 import { useI18n } from '../composables/useI18n'
 
+defineProps({
+  collapsed: { type: Boolean, default: false }
+})
+
 const { currentLocale, setLocale, availableLocales, localeName } = useI18n()
 
 const isDropdownOpen = ref(false)
@@ -94,82 +100,157 @@ const selectLanguage = (locale) => {
 }
 
 .language-button {
+  width: 100%;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0.875rem;
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  gap: var(--ds-space-3);
+  height: 40px;
+  padding: 0 var(--ds-space-3);
+  background: transparent;
+  border: none;
+  border-radius: var(--ds-radius-md);
+  color: var(--ds-text-secondary);
   cursor: pointer;
-  transition: all 0.2s ease;
   font-family: inherit;
-  font-size: 0.875rem;
-  color: #334155;
+  font-size: var(--ds-text-sm);
+  font-weight: 500;
+  text-align: left;
+  transition: background var(--ds-transition);
 }
 
 .language-button:hover {
-  background: #f8fafc;
-  border-color: #cbd5e1;
+  background: var(--ds-surface-raised);
+}
+
+.language-button:focus-visible,
+.dropdown-item:focus-visible {
+  outline: 2px solid var(--ds-focus-ring);
+  outline-offset: -2px;
+}
+
+.collapsed .language-button {
+  justify-content: center;
+  padding: 0;
 }
 
 .globe-icon {
-  color: #64748b;
+  color: var(--ds-text-muted);
   flex-shrink: 0;
 }
 
 .language-label {
-  font-weight: 500;
+  flex: 1;
 }
 
 .chevron {
-  color: #64748b;
-  transition: transform 0.2s ease;
+  color: var(--ds-text-muted);
   flex-shrink: 0;
+  transform: rotate(180deg);
 }
 
 .chevron-open {
-  transform: rotate(180deg);
+  transform: none;
 }
 
 .dropdown-menu {
   position: absolute;
-  top: calc(100% + 0.5rem);
+  bottom: calc(100% + 8px);
+  left: 0;
   right: 0;
-  min-width: 160px;
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-lg);
   z-index: 1000;
   overflow: hidden;
+}
+
+.collapsed .dropdown-menu {
+  left: calc(100% + 8px);
+  right: auto;
+  bottom: 0;
+  min-width: 200px;
+}
+
+
+.collapsed .language-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.collapsed .chevron {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .collapsed .language-label {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+  }
+
+  .collapsed .chevron {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+  }
+
+  .collapsed .dropdown-menu {
+    bottom: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    min-width: 0;
+  }
+
+  .collapsed .language-button {
+    justify-content: flex-start;
+    padding: 0 var(--ds-space-3);
+  }
 }
 
 .dropdown-item {
   width: 100%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.75rem 1rem;
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-3) var(--ds-space-4);
   background: none;
   border: none;
   text-align: left;
   cursor: pointer;
-  transition: background 0.15s ease;
+  transition: background var(--ds-transition);
   font-family: inherit;
-  font-size: 0.875rem;
+  font-size: var(--ds-text-sm);
   font-weight: 500;
-  color: #334155;
+  color: var(--ds-text-secondary);
+  justify-content: space-between;
 }
 
 .dropdown-item:hover {
-  background: #f8fafc;
+  background: var(--ds-surface-raised);
+  color: var(--ds-text);
 }
 
 .dropdown-item.active {
-  background: #eff6ff;
-  color: #2563eb;
+  background: var(--ds-accent-soft);
+  color: var(--ds-accent-soft-text);
 }
 
 .language-name {
@@ -177,7 +258,7 @@ const selectLanguage = (locale) => {
 }
 
 .check-icon {
-  color: #2563eb;
+  color: var(--ds-accent);
   flex-shrink: 0;
 }
 </style>

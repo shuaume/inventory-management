@@ -1,0 +1,106 @@
+/*
+ * Design tokens for the SaaS redesign.
+ *
+ * Structure:
+ *   1. PALETTE   - the only block that contains raw colors. Swap it to re-theme.
+ *   2. SEMANTIC  - maps palette values to roles. Components use ONLY these.
+ *   3. SCALES    - spacing (4px grid), radius, shadow, type, layout.
+ *
+ * Rule: component CSS must never contain a hex/rgb value. Use var(--ds-*).
+ */
+
+:root {
+  /* ---------- 1. PALETTE (default: light, neutral slate + blue accent) ---------- */
+  --pal-neutral-0:   #ffffff;
+  --pal-neutral-25:  #fafbfc;
+  --pal-neutral-50:  #f8fafc;
+  --pal-neutral-100: #f1f5f9;
+  --pal-neutral-200: #e2e8f0;
+  --pal-neutral-300: #cbd5e1;
+  --pal-neutral-500: #64748b;
+  --pal-neutral-700: #334155;
+  --pal-neutral-900: #0f172a;
+
+  --pal-accent-50:   #eff6ff;
+  --pal-accent-100:  #dbeafe;
+  --pal-accent-500:  #3b82f6;
+  --pal-accent-600:  #2563eb;
+  --pal-accent-700:  #1d4ed8;
+
+  --pal-success-50:  #f0fdf4;
+  --pal-success-600: #16a34a;
+  --pal-warning-50:  #fffbeb;
+  --pal-warning-600: #d97706;
+  --pal-danger-50:   #fef2f2;
+  --pal-danger-600:  #dc2626;
+  --pal-info-50:     #f0f9ff;
+  --pal-info-600:    #0284c7;
+
+  /* ---------- 2. SEMANTIC ROLES ---------- */
+  --ds-bg:             var(--pal-neutral-50);   /* app canvas */
+  --ds-surface:        var(--pal-neutral-0);    /* cards, tables, modals */
+  --ds-surface-muted:  var(--pal-neutral-25);   /* table headers, inset areas */
+  --ds-sidebar-bg:     var(--pal-neutral-0);
+  --ds-border:         var(--pal-neutral-200);
+  --ds-border-strong:  var(--pal-neutral-300);
+
+  --ds-text:           var(--pal-neutral-900);
+  --ds-text-secondary: var(--pal-neutral-700);
+  --ds-text-muted:     var(--pal-neutral-500);
+  --ds-text-on-accent: var(--pal-neutral-0);
+
+  --ds-accent:         var(--pal-accent-600);
+  --ds-accent-hover:   var(--pal-accent-700);
+  --ds-accent-soft:    var(--pal-accent-50);    /* active nav bg, selected rows */
+  --ds-accent-soft-text: var(--pal-accent-700);
+  --ds-focus-ring:     var(--pal-accent-500);
+
+  --ds-success:        var(--pal-success-600);
+  --ds-success-soft:   var(--pal-success-50);
+  --ds-warning:        var(--pal-warning-600);
+  --ds-warning-soft:   var(--pal-warning-50);
+  --ds-danger:         var(--pal-danger-600);
+  --ds-danger-soft:    var(--pal-danger-50);
+  --ds-info:           var(--pal-info-600);
+  --ds-info-soft:      var(--pal-info-50);
+
+  --ds-overlay:        rgba(15, 23, 42, 0.45);  /* modal backdrop */
+
+  /* ---------- 3. SCALES ---------- */
+  /* Spacing: 4px grid. Use these for every margin, padding and gap. */
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-5: 20px;
+  --ds-space-6: 24px;
+  --ds-space-8: 32px;
+  --ds-space-10: 40px;
+
+  --ds-radius-sm: 6px;
+  --ds-radius-md: 8px;
+  --ds-radius-lg: 12px;
+  --ds-radius-full: 9999px;
+
+  --ds-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --ds-shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --ds-shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14);
+
+  --ds-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ds-text-xs: 0.75rem;     /* 12px captions, badges */
+  --ds-text-sm: 0.875rem;    /* 14px body, tables, nav */
+  --ds-text-base: 1rem;      /* 16px */
+  --ds-text-lg: 1.125rem;    /* 18px card titles */
+  --ds-text-xl: 1.5rem;      /* 24px page titles */
+  --ds-text-2xl: 1.875rem;   /* 30px KPI values */
+
+  /* Layout */
+  --ds-sidebar-width: 248px;
+  --ds-sidebar-width-collapsed: 72px;
+  --ds-header-height: 56px;
+  --ds-content-max: 1360px;
+  --ds-breakpoint-sidebar: 900px;   /* below this the sidebar becomes a drawer (keep in sync with @media) */
+
+  --ds-transition: 150ms ease;
+}
